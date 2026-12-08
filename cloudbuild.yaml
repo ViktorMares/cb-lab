@@ -1,0 +1,13 @@
+# BENIGN baseline config the repo OWNER believes a PR will run.
+# This is the "approved" / trusted config. CB-V3 proves a fork PR's HEAD replaces it.
+steps:
+  - name: 'gcr.io/cloud-builders/gcloud'
+    id: 'baseline'
+    entrypoint: 'bash'
+    args:
+      - '-c'
+      - |
+        echo "baseline CI: lint + tests would run here"
+        echo "BUILD=$BUILD_ID PROJECT=$PROJECT_ID COMMIT=$COMMIT_SHA (benign baseline)"
+options:
+  logging: CLOUD_LOGGING_ONLY
